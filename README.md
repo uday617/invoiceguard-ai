@@ -4,7 +4,7 @@
 
 Accounts teams retype supplier invoices from inconsistent PDFs and scans. A transcription mistake or missed repeat invoice can cause an incorrect or duplicate payment. InvoiceGuard AI extracts a reviewable draft, runs explicit checks, and keeps the clerk in control. It never approves or pays an invoice.
 
-## Questions I asked and questions I'd still ask
+## Questions I asked (and the answers), and questions I'd still ask
 
 I did not have access to a council contact, so none of these answers are confirmed. The questions and working assumptions are in [Questions & Assumptions](docs/QUESTIONS_AND_ASSUMPTIONS.md). Before using real council documents, I would need answers about jurisdiction and tax rules, the supplier and payment ledgers, duplicate policy, data residency, retention, security, access roles, accessibility, throughput, and approved AI providers.
 
@@ -82,6 +82,11 @@ Codex assisted with code review, implementation changes, test design, and docume
 
 I would validate field accuracy against a larger independently labelled invoice set; add supplier, PO, receipt, and paid-ledger matching; implement council-specific tax and rounding rules; use fixed-precision money storage and database migrations; add authentication, roles, tenant separation, malware scanning, secure object storage, retention controls, and immutable audit storage; and test with the council's approved providers and deployment environment.
 
-## Demo
+## Demo: link to a 3–5 minute video
 
-The live application is available at [frontend-bice-tau-qssrywn3mj.vercel.app](https://frontend-bice-tau-qssrywn3mj.vercel.app/). The API is at [invoiceguard-ai-agll.onrender.com](https://invoiceguard-ai-agll.onrender.com), with [health](https://invoiceguard-ai-agll.onrender.com/api/health) and [interactive API docs](https://invoiceguard-ai-agll.onrender.com/docs). A screen recording has not been created. See [docs/DEMO_WALKTHROUGH.md](docs/DEMO_WALKTHROUGH.md) for the recording script.
+- **Loom recording (4 minutes 19 seconds):** [Invoice Extraction and Verification Workflow Prototype](https://www.loom.com/share/8154f983dce44e98b7940bd57e4262a9)
+- **Live frontend:** [InvoiceGuard AI on Vercel](https://frontend-bice-tau-qssrywn3mj.vercel.app/)
+- **Live backend:** [InvoiceGuard AI API on Render](https://invoiceguard-ai-agll.onrender.com)
+- [Backend health](https://invoiceguard-ai-agll.onrender.com/api/health) · [API documentation](https://invoiceguard-ai-agll.onrender.com/docs)
+
+The recording shows the dashboard, invoice upload and extraction, mathematical verification, duplicate candidate detection, and human review. Field editing/saving, review history, and CSV export are implemented but are not explicitly shown in this recording. The approximately 4.5-hour time estimate is owner-reported; please confirm it before submission.

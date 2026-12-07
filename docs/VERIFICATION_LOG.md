@@ -52,10 +52,17 @@ The test run reads each sample PDF with PyMuPDF and calls the included determini
 - A read-only GET to `/api/invoices` with the Vercel `Origin` returned HTTP 200, an empty register, and `Access-Control-Allow-Origin` matching the frontend. The Vercel JavaScript bundle contained the Render backend URL.
 - These URL checks do not constitute a browser-based invoice upload test, end-to-end workflow test, persistent-storage test, or live AI extraction accuracy test.
 
+## F. Screen recording
+
+- Published Loom recording: [Invoice Extraction and Verification Workflow Prototype](https://www.loom.com/share/8154f983dce44e98b7940bd57e4262a9), duration **4 minutes 19 seconds** (provided by the project owner).
+- The visual demonstration covers the dashboard, invoice upload and extraction, mathematical verification, duplicate candidate detection, and human review.
+- This is a visual product demonstration, not an additional automated test or evidence of successful live AI invoice extraction.
+- Editing and saving extracted fields, review history, and CSV export are implemented in the application but are not explicitly demonstrated in this recording.
+
 ## Not verified / still pending
 
 - Full successful live AI extraction of an invoice: not verified because the synthetic upload received HTTP 429 and fell back. Retry after the account limit resets; inspect Groq's Limits page.
 - Browser-level UI workflow: attempted with temporary isolated services and the local Edge browser, but the Edge app server connection was refused. No invoice was uploaded through the browser. Computer Use was then stopped by the user, so no further browser action was taken.
-- Screen recording: not created. The live frontend and backend URLs are listed above and in the README.
+- Successful live AI invoice extraction accuracy: not verified; the prior synthetic invoice call received HTTP 429 and used the demo-rules fallback.
 - Persistent production database/storage: not configured or tested; the demo uses local SQLite and uploaded files on a free Render service.
 - Malware scanning is not implemented. Upload checks validate file extension, PDF signature/readability, configured size, page count, and image decoding only.

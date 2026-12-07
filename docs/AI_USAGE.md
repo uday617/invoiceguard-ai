@@ -18,4 +18,4 @@ Without a key, the app uses `demo-rules`, a small parser built for the included 
 - Mocked failure tests cover invalid credentials (HTTP 401), denied access (HTTP 403), HTTP 429, HTTP 503, malformed JSON, timeout, and fallback labeling.
 - A minimal live `qwen/qwen3.8-27b` JSON request succeeded using the local backend key. Uploading a bundled synthetic invoice through the backend then received HTTP 429 and used the labelled demo fallback. This confirms key acceptance but does not verify invoice extraction accuracy. No real supplier document was sent.
 - On 7 December 2026, the deployed health endpoint returned HTTP 200 and reported Groq configured for `qwen/qwen3.8-27b`. This only confirms deployment reachability and key configuration; a successful live invoice extraction has not been verified.
-- Time spent: about 4.5 hours, as reported by the project owner.
+- Time spent: about 4.5 hours, as reported by the project owner; confirm this estimate before submission.
