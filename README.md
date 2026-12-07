@@ -70,7 +70,7 @@ npm run build
 
 ## How I used AI tools
 
-Codex assisted with code review, implementation changes, test design, and documentation editing. I reviewed the resulting changes and ran the checks listed in the verification log. The application optionally calls Groq only from the backend when an operator configures a key. See [docs/AI_USAGE.md](docs/AI_USAGE.md). Time spent: **[owner: enter your measured time before submitting]**.
+Codex assisted with code review, implementation changes, test design, and documentation editing. I reviewed the resulting changes and ran the checks listed in the verification log. The application optionally calls Groq only from the backend when an operator configures a key. See [docs/AI_USAGE.md](docs/AI_USAGE.md). Time spent: about 4.5 hour .
 
 ## What I'd do next with more time
 
@@ -78,4 +78,4 @@ I would validate field accuracy against a larger independently labelled invoice 
 
 ## Demo link
 
-No hosted demo or recording is available yet. Follow [docs/DEMO_WALKTHROUGH.md](docs/DEMO_WALKTHROUGH.md) to record the 3–5 minute local demo. **Demo URL: [owner: add the recording link after publishing].**
+No hosted demo or recording is available yet. Follow [docs/DEMO_WALKTHROUGH.md](docs/DEMO_WALKTHROUGH.md) to record the 3–5 minute local demo. **Demo URL: .
