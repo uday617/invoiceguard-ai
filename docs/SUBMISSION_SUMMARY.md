@@ -2,11 +2,11 @@
 
 ## GitHub repository
 
-Pending. GitHub CLI authentication is invalid in the current environment. See [GITHUB_SETUP.md](GITHUB_SETUP.md) for safe commands to create the dedicated `invoiceguard-ai` repository after authentication.
+Published public repository: [https://github.com/uday617/invoiceguard-ai](https://github.com/uday617/invoiceguard-ai).
 
 ## Demo video or live link
 
-Pending. No recording or deployment was created. Use [DEMO_WALKTHROUGH.md](DEMO_WALKTHROUGH.md), then paste the real link here and in the README.
+Live frontend: [https://frontend-bice-tau-qssrywn3mj.vercel.app/](https://frontend-bice-tau-qssrywn3mj.vercel.app/). Live backend: [https://invoiceguard-ai-agll.onrender.com](https://invoiceguard-ai-agll.onrender.com). [Health](https://invoiceguard-ai-agll.onrender.com/api/health) and [API docs](https://invoiceguard-ai-agll.onrender.com/docs) are available. A 3–5 minute screen recording has not been created; see [DEMO_WALKTHROUGH.md](DEMO_WALKTHROUGH.md).
 
 ## Summary: key points of the README
 
@@ -18,4 +18,4 @@ UK-style synthetic GBP examples, English documents, local SQLite and file storag
 
 ## AI tools and time
 
-Codex assisted with code review, implementation, tests, and documentation. A minimal Groq JSON request succeeded; a synthetic invoice extraction then hit HTTP 429 and fell back to demo rules. No accuracy claim is made. **Time spent: [owner to enter measured time; not tracked].**
+Codex assisted with code review, implementation, tests, and documentation. The deployed health endpoint reports Groq configured, but the earlier synthetic invoice extraction hit HTTP 429 and fell back to demo rules. No accuracy claim is made. Time spent: about 4.5 hours, as reported by the project owner.

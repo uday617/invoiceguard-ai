@@ -43,10 +43,19 @@ The test run reads each sample PDF with PyMuPDF and calls the included determini
 - This is backend HTTP integration coverage, not a browser-driven end-to-end test. The first expanded test run exposed a real route-order bug: `/api/invoices/export.csv` was captured by `/api/invoices/{invoice_id}`. The export route was moved before the dynamic route and the full suite passed afterward.
 - Existing `backend/data/invoiceguard.db` and `backend/storage/` files were not used by the integration fixture. Tests use temporary isolated storage and database state.
 
+## E. Deployment reachability (7 December 2026)
+
+- Public GitHub repository: [uday617/invoiceguard-ai](https://github.com/uday617/invoiceguard-ai).
+- Vercel frontend: [https://frontend-bice-tau-qssrywn3mj.vercel.app/](https://frontend-bice-tau-qssrywn3mj.vercel.app/) returned HTTP 200 and the page title `InvoiceGuard AI`.
+- Render backend health: [https://invoiceguard-ai-agll.onrender.com/api/health](https://invoiceguard-ai-agll.onrender.com/api/health) returned HTTP 200 with `status=ok`, `ai_configured=true`, and model `qwen/qwen3.8-27b`. The API reported zero invoices at this check. This verifies configuration/reachability only, not a successful extraction.
+- Render API docs: [https://invoiceguard-ai-agll.onrender.com/docs](https://invoiceguard-ai-agll.onrender.com/docs) returned HTTP 200 with the Swagger UI title `InvoiceGuard AI - Swagger UI`.
+- A read-only GET to `/api/invoices` with the Vercel `Origin` returned HTTP 200, an empty register, and `Access-Control-Allow-Origin` matching the frontend. The Vercel JavaScript bundle contained the Render backend URL.
+- These URL checks do not constitute a browser-based invoice upload test, end-to-end workflow test, persistent-storage test, or live AI extraction accuracy test.
+
 ## Not verified / still pending
 
 - Full successful live AI extraction of an invoice: not verified because the synthetic upload received HTTP 429 and fell back. Retry after the account limit resets; inspect Groq's Limits page.
 - Browser-level UI workflow: attempted with temporary isolated services and the local Edge browser, but the Edge app server connection was refused. No invoice was uploaded through the browser. Computer Use was then stopped by the user, so no further browser action was taken.
-- Screen recording: not created.
-- Free-host deployment, persistent production database/storage, and a hosted URL: not created or tested.
+- Screen recording: not created. The live frontend and backend URLs are listed above and in the README.
+- Persistent production database/storage: not configured or tested; the demo uses local SQLite and uploaded files on a free Render service.
 - Malware scanning is not implemented. Upload checks validate file extension, PDF signature/readability, configured size, page count, and image decoding only.

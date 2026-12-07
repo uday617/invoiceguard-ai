@@ -2,10 +2,10 @@
 
 ## Before recording
 
-1. Start the backend and frontend using the README steps. Confirm `/api/health` responds.
-2. Choose the extraction mode honestly. If Groq is not connected, leave it in demo mode and say the parser is rules-based. If testing Groq, use only the synthetic PDFs and confirm the UI reports Groq for that invoice.
-3. Use a fresh local demo database or clear it using the app's local developer setup. Keep the provided synthetic invoices unchanged.
-4. Do not show or read `.env` values, API keys, local account data, or real supplier documents in the recording.
+1. Open the [live Vercel frontend](https://frontend-bice-tau-qssrywn3mj.vercel.app/) and confirm the [Render health endpoint](https://invoiceguard-ai-agll.onrender.com/api/health) responds. Render's free service may need time to wake after inactivity.
+2. The health endpoint reported Groq configured at the last check, but this does not prove a successful invoice extraction. Check each invoice's extraction-provider label and any fallback warning. Use only the included synthetic PDFs.
+3. The hosted register was empty when checked on 7 December 2026. Upload the provided samples as needed; do not clear or delete hosted data as part of the demo.
+4. Do not show or read `.env` values, API keys, or real supplier documents in the recording.
 
 ## Recording script (about 4 minutes)
 
@@ -25,4 +25,4 @@
 
 ## Recording and link status
 
-No screen recording was created in this workspace and no hosted demo URL exists. After recording, add the real link to the README and submission form. Do not replace this note with a guessed URL.
+Live frontend: [https://frontend-bice-tau-qssrywn3mj.vercel.app/](https://frontend-bice-tau-qssrywn3mj.vercel.app/). Live backend: [https://invoiceguard-ai-agll.onrender.com](https://invoiceguard-ai-agll.onrender.com). No screen recording has been created yet. After recording, add its real link to the README and submission form; do not replace this note with a guessed URL.

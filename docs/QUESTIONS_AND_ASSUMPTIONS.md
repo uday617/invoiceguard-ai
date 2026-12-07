@@ -29,7 +29,7 @@ No council contact was available for this prototype, so there are no confirmed a
 - The limited rules parser handles included samples only. Groq is optional; each run visibly identifies whether it used Groq or the demo parser.
 - The clerk owns decisions. Marking a document reviewed records a review action and cannot authorize or initiate payment.
 - Uploads contain synthetic documents for public demos. Real council files require security, privacy, procurement, and data-processing approval first.
-- The Render free-tier option is ephemeral demo hosting only. It is not suitable for retaining invoices.
+- The live demo uses Render for the backend and Vercel for the frontend. Render's free service and local SQLite/file storage are for synthetic demo data only, not invoice retention.
 - There are no database migrations yet. SQLAlchemy creates the current schema at startup; schema evolution needs a migration tool before real deployment.
 
 ## Known limits and risks

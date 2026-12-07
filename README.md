@@ -49,15 +49,21 @@ Optional OCR: install `rapidocr-onnxruntime` in the backend virtual environment.
 
 Docker Compose is an optional local demo: create `backend/.env` from its example, then run `docker compose up --build` from the project root. The Compose frontend defaults to `http://localhost:8000`; change its `VITE_API_URL` build argument if the browser cannot reach the API there. SQLite and uploads use local storage.
 
-### Free demo hosting
+### Deployment
 
-A free demo can use a Render Python web service for `backend/` and Cloudflare Pages for `frontend/`. On Render, use build command `pip install -r requirements.txt` and start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`; set `GROQ_API_KEY` as a backend secret if approved, and set `CORS_ORIGINS` to the Pages origin. On Pages, set the project root to `frontend`, build command to `npm run build`, output directory to `dist`, and build variable `VITE_API_URL` to the Render API URL. Rebuild the frontend after setting that variable.
+- **GitHub repository:** [uday617/invoiceguard-ai](https://github.com/uday617/invoiceguard-ai) (public)
+- **Live frontend:** [InvoiceGuard AI on Vercel](https://frontend-bice-tau-qssrywn3mj.vercel.app/)
+- **Live backend:** [InvoiceGuard AI API on Render](https://invoiceguard-ai-agll.onrender.com)
+- **Backend health:** [API health endpoint](https://invoiceguard-ai-agll.onrender.com/api/health)
+- **API documentation:** [Swagger UI](https://invoiceguard-ai-agll.onrender.com/docs)
 
-This is demo hosting only. Render free web services have ephemeral storage and can spin down; local SQLite data and uploaded files can disappear on restart, spin-down, or redeploy. Re-upload the synthetic examples during a demo. Do not use this configuration for council or other sensitive documents. See [Render's free-service limits](https://render.com/docs/free) and [Cloudflare Pages build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/). Deployment has not been performed and no live URL is claimed.
+The frontend is hosted on Vercel and its built bundle points to the Render backend. The backend CORS response allows the deployed Vercel origin. On 7 December 2026, the frontend, backend health endpoint, and API docs returned HTTP 200; the health endpoint reported Groq configured for `qwen/qwen3.8-27b`. This confirms service reachability and configuration only, not successful invoice extraction or model accuracy.
+
+This is demo hosting only. The Render service uses local SQLite and file storage without persistent storage, and the free instance may spin down. Database records and uploaded files can disappear after restart, spin-down, or redeploy. The register was empty when checked on 7 December 2026. Re-upload synthetic examples during a demo. Do not use this deployment for council or other sensitive documents. See [Render's free-service limits](https://render.com/docs/free) and [Vercel deployment documentation](https://vercel.com/docs/deployments/overview).
 
 ## How I checked it works
 
-The current verification record is in [docs/VERIFICATION_LOG.md](docs/VERIFICATION_LOG.md). It separates rules-parser/sample checks, mocked Groq request and failure checks, the frontend production build, backend HTTP integration tests, and live-provider checks. The backend suite passed 32 tests and `npm run build` succeeded. A minimal live Groq JSON request succeeded with the local backend key; the synthetic invoice upload then reached Groq but hit the account's HTTP 429 limit and used the labelled demo fallback. No live invoice extraction or accuracy claim is made. The HTTP integration tests use an isolated test database and synthetic PDFs; they are not a browser end-to-end test.
+The current verification record is in [docs/VERIFICATION_LOG.md](docs/VERIFICATION_LOG.md). It separates rules-parser/sample checks, mocked Groq request and failure checks, the frontend production build, backend HTTP integration tests, live-provider checks, and deployment reachability checks. The backend suite passed 32 tests and `npm run build` succeeded. A minimal live Groq JSON request succeeded with the local backend key; the synthetic invoice upload then reached Groq but hit the account's HTTP 429 limit and used the labelled demo fallback. No live invoice extraction or accuracy claim is made. The HTTP integration tests use an isolated test database and synthetic PDFs; they are not a browser end-to-end test.
 
 Run checks from the project root:
 
@@ -70,12 +76,12 @@ npm run build
 
 ## How I used AI tools
 
-Codex assisted with code review, implementation changes, test design, and documentation editing. I reviewed the resulting changes and ran the checks listed in the verification log. The application optionally calls Groq only from the backend when an operator configures a key. See [docs/AI_USAGE.md](docs/AI_USAGE.md). Time spent: about 4.5 hour .
+Codex assisted with code review, implementation changes, test design, and documentation editing. I reviewed the resulting changes and ran the checks listed in the verification log. The application optionally calls Groq only from the backend when an operator configures a key. See [docs/AI_USAGE.md](docs/AI_USAGE.md). Time spent: **about 4.5 hours**.
 
 ## What I'd do next with more time
 
 I would validate field accuracy against a larger independently labelled invoice set; add supplier, PO, receipt, and paid-ledger matching; implement council-specific tax and rounding rules; use fixed-precision money storage and database migrations; add authentication, roles, tenant separation, malware scanning, secure object storage, retention controls, and immutable audit storage; and test with the council's approved providers and deployment environment.
 
-## Demo link
+## Demo
 
-No hosted demo or recording is available yet. Follow [docs/DEMO_WALKTHROUGH.md](docs/DEMO_WALKTHROUGH.md) to record the 3–5 minute local demo. **Demo URL: .
+The live application is available at [frontend-bice-tau-qssrywn3mj.vercel.app](https://frontend-bice-tau-qssrywn3mj.vercel.app/). The API is at [invoiceguard-ai-agll.onrender.com](https://invoiceguard-ai-agll.onrender.com), with [health](https://invoiceguard-ai-agll.onrender.com/api/health) and [interactive API docs](https://invoiceguard-ai-agll.onrender.com/docs). A screen recording has not been created. See [docs/DEMO_WALKTHROUGH.md](docs/DEMO_WALKTHROUGH.md) for the recording script.
